@@ -39,22 +39,42 @@ Create a new directory under services directory.
 ```
 Usage: make service SERVICE_NAME
 ```
+Directory structure will be like below:
+```
+PROJECT_NAME
+└──services
+    ├── SERVICE_NAME
+    └── README.md
+```
+
 
 ## make page
 **Notice:** This command works only in working directory.
 
 Create pageobject file and part file. Also create directory for each kinds of file if there doesn't exist.
 ```
-Usage: make page [options]
+Usage: make page [options] PAGE_NAME
 
 Options:
     --service, SERVICE_NAME    (Required) Target service directory.
     --device, DEVICE           (Optional) Target device directory. DEVICE should be pc, sp or tablet.
                                (default: pc)
 ```
+Directory structure will be like below:
+```
+PROJECT_NAME
+└──services
+    └── SERVICE_NAME
+        └── pc
+            ├── pageobject
+            │   └── PAGE_NAME.rb
+            └── parts
+                └── PAGE_NAME.yml
+```
 
 ## lint
 **Notice:** This command works only in working directory.
+
 Check syntax for Bucky.
 ```
 Usage: lint [options]
