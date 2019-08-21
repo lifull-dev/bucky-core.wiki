@@ -36,7 +36,7 @@ PROJECT_NAME
 **Notice:** This command works only in working directory.
 
 Create a new directory under services directory.
-```bash
+```
 Usage: make service SERVICE_NAME
 ```
 
@@ -44,7 +44,7 @@ Usage: make service SERVICE_NAME
 **Notice:** This command works only in working directory.
 
 Create pageobject file and part file. Also create directory for each kinds of file if there doesn't exist.
-```bash
+```
 Usage: make page [options]
 
 Options:
@@ -56,7 +56,7 @@ Options:
 ## lint
 **Notice:** This command works only in working directory.
 Check syntax for Bucky.
-```bash
+```
 Usage: lint [options]
 
 Options:
@@ -68,12 +68,12 @@ Options:
 
 ## run
 **Notice:** This command works only in working directory.
-```bash
+```
 # Condition filter using option
 Usage: run [options]
 
 Options:
-    -d, --debug    (Optional) It will not insert test result into DB.
+    -d, --debug    (Optional) It won't insert test result into DB.
     -t, --test_category TEST_CATEGORY    (Optional) Filter for the test code to run.
     -s, --suite_name SUITE_NAME    (Optional) Filter for the test code to run.
     -S, --service SERVICE    (Optional) Filter for the test code to run.
@@ -88,7 +88,7 @@ Options:
 
 ## rerun
 **Notice:** This command works only in working directory.
-```bash
+```
 Usage: rerun [options]
 
 Options:
