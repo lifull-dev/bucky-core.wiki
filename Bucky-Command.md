@@ -1,48 +1,93 @@
 # Bucky Command
 ## Command List
 * new
+* make service
 * make page
-* line
+* lint
 * run
 * rerun
 
 ## new
-Create a new directory, includes the config files that Bucky needs.
+Create a **working directory** for Bucky's test code, includes the config files that Bucky needs.
 ```bash
 Usage: new PROJECT_NAME
 ```
+Directory structure under PROJECT_NAME will be like below:
+```
+PROJECT_NAME
+├── config
+│   ├── bucky_config.yml
+│   ├── e2e_config.yml
+│   ├── linkstatus_config.yml
+│   └── test_db_config.yml
+├── services
+│   └── README.md
+└── system
+    ├── evidences
+    │   ├── README.md
+    │   └── screen_shots
+    │       └── README.md
+    └── logs
+        └── README.md
+```
+
 
 ## make service
-Create a new service directory
+**Notice:** This command works only in working directory.
+
+Create a new directory under services directory.
 ```bash
 Usage: make service SERVICE_NAME
 ```
 
 ## make page
-Create a new directory, includes some config files that Bucky needs.
+**Notice:** This command works only in working directory.
+
+Create pageobject file and part file. Also create directory for each kinds of file if there doesn't exist.
 ```bash
-Usage: make page [-s] [-d] 
+Usage: make page [options]
+
+Options:
+    --service, SERVICE_NAME    (Required) Target service directory.
+    --device, DEVICE           (Required) Target device directory. DEVICE should be pc, sp or tablet.
+                               (default: pc)
+```
+
+## lint
+**Notice:** This command works only in working directory.
+Check syntax for Bucky.
+```bash
+Usage: lint [options]
+
+Options:
+    -C, --category CATEGORY_NAME    (Required) Target file type.
+                                    Type must be one of:
+                                      config: config file under config directory.
+                                    (default: config)
 ```
 
 ## run
+**Notice:** This command works only in working directory.
 ```bash
 # Condition filter using option
 Usage: run [options]
 
 Options:
-    -d, --debug # Won't insert test result into DB
-    -t, --test_category TEST_CATEGORY
-    -s, --suite_name SUITE_NAME
-    -S, --service SERVICE
-    -c, --case CASE_NAME
-    -D, --device DEVICE
-    -p, --priority PRIORITY
-    -r, --re_test_count RE_TEST_COUNT # How many round you run tests
-    -l, --label LABEL_NAME
-    -m, --link_check_max_times MAX_TIMES # Works only with which category is linkstatus
+    -d, --debug    (Optional) It will not insert test result into DB.
+    -t, --test_category TEST_CATEGORY    (Optional) Filter for the test code to run.
+    -s, --suite_name SUITE_NAME    (Optional) Filter for the test code to run.
+    -S, --service SERVICE    (Optional) Filter for the test code to run.
+    -c, --case CASE_NAME    (Optional) Filter for the test code to run.
+    -D, --device DEVICE    (Optional) Filter for the test code to run.
+    -p, --priority PRIORITY    (Optional) Filter for the test code to run.
+    -l, --label LABEL_NAME    (Optional) Filter for the test code to run.
+    -r, --re_test_count RE_TEST_COUNT    (Optional) How many round you run tests.
+    -m, --link_check_max_times MAX_TIMES    (Optional) Max check times for same url in linkstatus. Works only with which test_category is linkstatus.
+                                            (default: 3)
 ```
 
 ## rerun
+**Notice:** This command works only in working directory.
 ```bash
 Usage: rerun [options]
 
