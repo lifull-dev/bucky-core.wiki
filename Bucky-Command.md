@@ -49,7 +49,7 @@ Usage: make page [options]
 
 Options:
     --service, SERVICE_NAME    (Required) Target service directory.
-    --device, DEVICE           (Required) Target device directory. DEVICE should be pc, sp or tablet.
+    --device, DEVICE           (Optional) Target device directory. DEVICE should be pc, sp or tablet.
                                (default: pc)
 ```
 
@@ -60,7 +60,7 @@ Check syntax for Bucky.
 Usage: lint [options]
 
 Options:
-    -C, --category CATEGORY_NAME    (Required) Target file type.
+    -C, --category CATEGORY_NAME    (Optional) Target file type.
                                     Type must be one of:
                                       config: config file under config directory.
                                     (default: config)
