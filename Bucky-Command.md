@@ -1,15 +1,15 @@
 # Bucky Command
 ## Command List
-* new
-* make service
-* make page
-* lint
-* run
-* rerun
+* [new](#new)
+* [make service](#make-service)
+* [make page](#make-page)
+* [lint](#lint)
+* [run](#run)
+* [rerun](#rerun)
 
 ## new
 Create a **working directory** for Bucky's test code, includes the config files that Bucky needs.
-```bash
+```
 Usage: new PROJECT_NAME
 ```
 Directory structure under PROJECT_NAME will be like below:
@@ -43,15 +43,14 @@ Directory structure will be like below:
 ```
 PROJECT_NAME
 └──services
-    ├── SERVICE_NAME
-    └── README.md
+    └── SERVICE_NAME
 ```
 
 
 ## make page
 **Notice:** This command works only in working directory.
 
-Create pageobject file and part file. Also create directory for each kinds of file if there doesn't exist.
+Create pageobject file and part file. Also create directory for each kind of file if there doesn't exist.
 ```
 Usage: make page [options] PAGE_NAME
 
@@ -88,12 +87,14 @@ Options:
 
 ## run
 **Notice:** This command works only in working directory.
+
+Run a job that execute test code under scenario directory.
 ```
-# Condition filter using option
 Usage: run [options]
 
 Options:
     -d, --debug    (Optional) It won't insert test result into DB.
+                    Without this option, you should have been set up Bucky-management for DB.
     -t, --test_category TEST_CATEGORY    (Optional) Filter for the test code to run.
     -s, --suite_name SUITE_NAME    (Optional) Filter for the test code to run.
     -S, --service SERVICE    (Optional) Filter for the test code to run.
@@ -101,18 +102,30 @@ Options:
     -D, --device DEVICE    (Optional) Filter for the test code to run.
     -p, --priority PRIORITY    (Optional) Filter for the test code to run.
     -l, --label LABEL_NAME    (Optional) Filter for the test code to run.
-    -r, --re_test_count RE_TEST_COUNT    (Optional) How many round you run tests.
-    -m, --link_check_max_times MAX_TIMES    (Optional) Max check times for same url in linkstatus. Works only with which test_category is linkstatus.
+    -r, --re_test_count RE_TEST_COUNT    (Optional) How many rounds you run tests.
+                                          Only the failure test will be executed in next round.
+                                          Notice: It use default value when option --debug had set.
+                                          (default: 1)
+    -m, --link_check_max_times MAX_TIMES    (Optional) Max check times for same URL in Linkstatus. Works only with which test_category is Linkstatus.
                                             (default: 3)
 ```
 
 ## rerun
-**Notice:** This command works only in working directory.
+**Notice:**
+
+- This command works only in working directory.
+- You should have been set up Bucky-management for DB.
+
+Rerun the failure test code in a job according to the record in DB.
 ```
 Usage: rerun [options]
 
 Options:
-    -d, --debug # Won't insert test result into DB
-    -r, --re_test_count RE_TEST_COUNT # How many round you run tests
-    -j, --job_id JOB_ID
+    -j, --job_id JOB_ID    (Required) The ID of job which is recorded in DB.
+    -d, --debug    (Optional) It won't insert test result into DB.
+                    Without this option, you should have been set up Bucky-management for DB.
+    -r, --re_test_count RE_TEST_COUNT    (Optional) How many rounds you run tests.
+                                          Only the failure test will be executed in next round.
+                                          Notice: It use default value when option --debug had set.
+                                          (default: 1)
 ```
