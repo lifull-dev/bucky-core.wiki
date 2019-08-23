@@ -42,17 +42,17 @@ cases:
 </div></details>
 
 ## ・desc
-Description for test suite.
+Description for this test suite.
 > Note: In Bucky test code, we crate one file as one test suite.
 
 ## ・device
-The device type which your test code is depending to.
+The device type which this test code is depending to.
 > Supports Value: "pc", "sp", "tablet"
 
 > Note:  Namespace structure for test code. Also be used as a filter in run command's option.
 
 ## ・service
-The service name which your test code is depending to.
+The service name which this test code is depending to.
 > Note:  Namespace structure for test code. Also be used as a filter in run command's option.
 
 ## ・priority
@@ -60,7 +60,7 @@ The priority for this test suite. Also be used as a filter in run command's opti
 > Supports Value: "high", "middle", "low"
 
 ## ・test_category
-The test category which your test code is.
+The test category which this test code is.
 > Supports Value: "e2e", "linkstatus"
 
 > Note:  Namespace structure for test code. Also be used as a filter in run command's option.
