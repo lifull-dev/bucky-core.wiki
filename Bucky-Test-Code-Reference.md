@@ -77,8 +77,11 @@ labels:
 ```
 
 ## cases configuration reference
+There can be multiple cases in one suite. Case level is the smallest level that Bucky can execute.
 
 ### ・case_name
+The name of this case. It should be FILE_NAME + "_" + numbers
+
 ### ・func
 ### ・decs
 ### ・labels
