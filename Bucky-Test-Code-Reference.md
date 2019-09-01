@@ -38,6 +38,10 @@ cases:
         exec:
           operate: go
           url: http://example.com/
+      - proc: open page
+        exec:
+          verfy: assert_title
+          expect: The test page title
 ```
 </div></details>
 
@@ -46,13 +50,13 @@ Description for this test suite.
 > Note: In Bucky test code, we crate one file as one test suite.
 
 ## ・device
-The device type which this test code is depending to.
+The device type which this test code depends to.
 > Supports Value: "pc", "sp", "tablet"
 
 > Note:  Namespace structure for test code. Also be used as a filter in run command's option.
 
 ## ・service
-The service name which this test code is depending to.
+The service name which this test code depends to.
 > Note:  Namespace structure for test code. Also be used as a filter in run command's option.
 
 ## ・priority
@@ -66,7 +70,11 @@ The test category which this test code is.
 > Note:  Namespace structure for test code. Also be used as a filter in run command's option.
 
 ## ・labels
-The label for all cases in this suite. Also be used as a filter in run command's option.
+The label for all cases in this suite. 
+
+> Note:  Also be used as a filter in run command's option.
+
+Example:
 ```YAML
 labels: test_label_foo
 ```
@@ -81,14 +89,52 @@ There can be multiple cases in one suite. Case level is the smallest level that 
 
 ### ・case_name
 The name of this case. It should be FILE_NAME + "_" + numbers
+> Note:  It will be shown in the console message when test executing.
+
+Example:
+```YAML
+case_name: name_of_file_1
+```
 
 ### ・func
+The function this case will test.
+
+Example:
+```YAML
+func: login
+```
+
 ### ・decs
+Description for this case.
+
+Example:
+```YAML
+decs: This is the example test for login.
+```
+
 ### ・labels
-### ・procs
+The label this cases.
+> Note:  Also be used as a filter in run command's option.
+
+Example:
+```YAML
+labels: test_label_foo
+```
+```YAML
+labels:
+  - test_label_foo
+  - test_label_bar
+```
+
+### ・procs configuration reference
+There can be multiple procedures in one case.
 
 #### ・proc
-#### ・exec
+This procedure's name.
+> Note:  It will be shown in the console message when test executing.
+
+#### ・exec configuration reference
+There are some execution in this procedure.
 
 ##### ・operate
 ##### ・verfy
