@@ -134,13 +134,61 @@ This procedure's name.
 > Note:  It will be shown in the console message when test executing.
 
 #### ・exec configuration reference
-There are some execution in this procedure.
+The execution in this procedure.
 
-##### ・operate
-##### ・verfy
-##### ・page
-##### ・part
+The following structure will depend on which operate or verify you choose in the code.
+
+> Pattern_1
+
+Using Bucky's defined operator
+```YAML
+operate: go
+url: https://github.com/lifull-dev/bucky-core/
+```
+```YAML
+operate: click
+page: top_page
+part: top_button
+```
+
+> Pattern_2
+
+Using Bucky's defined verification
+```YAML
+verify: assert_display
+page: top_page
+part: top_button
+```
+```YAML
+verify: assert_text
+page: top_page
+part: top_button
+text: 'text of button element'
+```
+> Pattern_3
+
+Using customization operator or verification define by yourself
+```YAML
+operate: input_and_login
+page: top_page
+name: 'foo'
+eamil: 'bar'
+```
+```YAML
+verify: assert_very_text
+page: top_page
+name_value: 'foo'
+email_value: 'bar'
+```
 
 ## setup_each configuration reference
 
+The procedures executed before every cases.
+
+> Note:  The structure is same as the [procs configuration reference](#procs-configuration-reference)
+
 ## teardown_each configuration reference
+
+The procedures executed after every cases.
+
+> Note:  The structure is same as the [procs configuration reference](#procs-configuration-reference)
