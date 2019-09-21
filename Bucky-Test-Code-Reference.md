@@ -104,12 +104,12 @@ Example:
 func: login
 ```
 
-### ・decs
+### ・desc
 Description for this case.
 
 Example:
 ```YAML
-decs: This is the example test for login.
+desc: This is the example test for login.
 ```
 
 ### ・labels
