@@ -137,6 +137,8 @@ This procedure's name.
 The execution in this procedure.
 
 The following structure will depend on which operate or verify you choose in the code.
+> Note: You can check [operations](https://github.com/lifull-dev/bucky-core/wiki/User-operation
+) list and usage on this page.
 
 > Pattern_1
 
