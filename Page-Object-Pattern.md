@@ -66,7 +66,8 @@ module Services
 end
 ```
 Usage:
-In the scenario test code.
+
+The custom user operation can use in the scenario test code.
 
 ```yaml
 exec:
