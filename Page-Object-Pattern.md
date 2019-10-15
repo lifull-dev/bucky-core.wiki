@@ -21,7 +21,7 @@ bucky make page github_top --service bucky_hands_on --device pc
 ```
 
 ## Part file
-The part file is composed of element name and it location.
+The part file is composed of element name and it's location.
 > Note: Method to find elements can be: id, class, xpath, css, name, tag_name, link_text, partial_link_text 
 
 Description:
