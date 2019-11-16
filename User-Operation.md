@@ -10,8 +10,10 @@ This page provides the usage information for the user operation which can be use
 * [click](#click)
 * [choose](#choose)
 * [accept_alert](#accept_alert)
-* [switch_next_window](#switch_next_window)
-* [back_to_window](#back_to_window)
+* [switch_to_next_window](#switch_to_next_window)
+* [switch_to_previous_window](#switch_to_previous_window)
+* [switch_to_newest_window](#switch_to_newest_window)
+* [switch_to_oldest_window](#switch_to_oldest_window)
 * [switch_to_the_window](#switch_to_the_window)
 * [close](#close)
 * [wait](#wait)
@@ -114,20 +116,36 @@ exec:
   operate: accept_alert
 ```
 
-## switch_next_window
-Switch to next tab in browser.
+## switch_to_next_window
+Switch to the next tab in browser.
 
 ```YAML
 exec:
-  operate: switch_next_window
+  operate: switch_to_next_window
 ```
 
-## back_to_window
-Switch back to last tab in browser.
+## switch_to_previous_window
+Switch to the previous tab in browser.
 
 ```YAML
 exec:
-  operate: back_to_window
+  operate: switch_to_previous_window
+```
+
+## switch_to_newest_window
+Switch to the newest tab in browser.
+
+```YAML
+exec:
+  operate: switch_to_newest_window
+```
+
+## switch_to_oldest_window
+Switch to the oldest tab in browser.
+
+```YAML
+exec:
+  operate: switch_to_oldest_window
 ```
 
 ## switch_to_the_window
