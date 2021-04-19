@@ -76,6 +76,17 @@ exec:
   part: part_name
 ```
 
+> Note: Use num and locate to choose in multiple elements.
+```YAML
+exec:
+  operate: click
+  page: page_name
+  part: 
+    num: 0 # The number start from 0
+    locate: part_name
+```
+
+
 ## choose
 Choose the option in select element.
 
