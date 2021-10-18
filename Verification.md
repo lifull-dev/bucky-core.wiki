@@ -49,7 +49,7 @@ Assert the value of expect is contained in the url of current page.
 
 ```YAML
 exec:
-  verify: assert_contained_text
+  verify: assert_contained_url
   expect: "text was contained in url"
 ```
 
